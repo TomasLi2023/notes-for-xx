@@ -1,0 +1,346 @@
+.stickers {
+  --lilac: #decfff;
+  --sticker-cream: #fff9ef;
+  background: var(--lilac);
+  color: #261749;
+  font-family: var(--font-sans);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.stickers__bloom {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.stickers__bloom--a {
+  top: -21vw;
+  right: -13vw;
+  width: 56vw;
+  aspect-ratio: 1;
+  background: #f2b8ff;
+  opacity: 0.78;
+}
+
+.stickers__bloom--b {
+  left: -23vw;
+  bottom: -27vw;
+  width: 64vw;
+  aspect-ratio: 1;
+  background: #bdeedb;
+  opacity: 0.72;
+}
+
+.stickers__dots {
+  position: absolute;
+  top: clamp(78px, 11vh, 108px);
+  left: 0;
+  right: 0;
+  bottom: 80px;
+  opacity: 0.42;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(69, 42, 132, 0.48) 0.85px, transparent 1px);
+  background-size: 15px 15px;
+  mask-image: linear-gradient(110deg, transparent 4%, #000 24%, #000 70%, transparent 96%);
+  -webkit-mask-image: linear-gradient(110deg, transparent 4%, #000 24%, #000 70%, transparent 96%);
+}
+
+.stickers__wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  padding: clamp(82px, 10vh, 112px) 20px clamp(108px, 14vh, 132px);
+}
+
+.stickers__title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 0.01em;
+  font: italic 400 clamp(5rem, 12.45vw, 12.8rem) / 0.9 var(--font-display);
+  font-synthesis: none;
+  transform: rotate(-2.2deg) translateY(-1.4vh);
+  white-space: nowrap;
+}
+
+.stickers__line {
+  display: contents;
+}
+
+.stick {
+  --rot: 0deg;
+  --ny: 0em;
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 0.8em;
+  height: 0.86em;
+  color: var(--c);
+  transform: translateY(var(--ny)) rotate(var(--rot));
+  transform-origin: 50% 55%;
+  transition: transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+  cursor: pointer;
+  -webkit-touch-callout: none;
+}
+
+.stick__back,
+.stick__front {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 0.8em;
+  height: 0.86em;
+  line-height: 0.86em;
+  text-align: center;
+  pointer-events: none;
+}
+
+.stick__back {
+  z-index: 0;
+  color: var(--sticker-cream);
+  -webkit-text-stroke: 0.17em var(--sticker-cream);
+  text-shadow: 0 0.085em 0 rgba(50, 27, 98, 0.15);
+  filter: drop-shadow(0 0.06em 0.055em rgba(47, 23, 93, 0.22));
+}
+
+.stick__front {
+  z-index: 1;
+  color: var(--c);
+}
+
+.stick--punct .stick__front {
+  margin-top: 0.015em;
+}
+
+.stickers__tag {
+  position: absolute;
+  z-index: 4;
+  top: clamp(88px, 13.2vh, 122px);
+  left: clamp(22px, 9vw, 130px);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px 9px;
+  border-radius: 999px;
+  background: #171421;
+  color: var(--sticker-cream);
+  font-size: clamp(11px, 1vw, 13px);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: 0.09em;
+  transform: rotate(-5deg);
+  box-shadow: 0 3px 0 rgba(255, 249, 239, 0.95), 0 7px 13px rgba(45, 24, 94, 0.2);
+  pointer-events: none;
+}
+
+.stickers__tag-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffd447;
+}
+
+.stickers__note {
+  position: absolute;
+  z-index: 4;
+  right: clamp(22px, 11.5vw, 166px);
+  bottom: clamp(108px, 15.4vh, 142px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #352659;
+  font-family: var(--font-serif);
+  font-size: clamp(12px, 1.13vw, 15px);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  transform: rotate(-8deg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.stickers__note svg {
+  width: 42px;
+  height: 32px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+
+.stickers__spark {
+  position: absolute;
+  z-index: 3;
+  width: clamp(40px, 4.5vw, 62px);
+  aspect-ratio: 1;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.stickers__spark svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 4px 4px rgba(50, 27, 98, 0.18));
+}
+
+.stickers__spark--a {
+  top: 24%;
+  left: 12.5%;
+  width: clamp(46px, 5.8vw, 82px);
+}
+
+.stickers__spark--b {
+  top: 18%;
+  right: 14%;
+  width: clamp(36px, 4.2vw, 58px);
+}
+
+.stickers__spark--c {
+  bottom: 25%;
+  left: 16%;
+  width: clamp(32px, 3.5vw, 48px);
+}
+
+.stickers.is-calm .stickers__spark,
+.stickers.is-calm .stickers__note,
+.stickers.is-calm .stickers__tag {
+  opacity: 1 !important;
+}
+
+.stickers.is-calm .stickers__note {
+  transform: rotate(-8deg) !important;
+}
+
+.stickers.is-calm .stickers__tag {
+  transform: rotate(-5deg) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .stick:hover {
+    transform: translateY(calc(var(--ny) - 0.048em)) rotate(calc(var(--rot) * 0.35)) scale(1.055);
+  }
+}
+
+.stick:active {
+  filter: brightness(0.97);
+}
+
+@media (max-width: 780px) {
+  .stickers__wrap {
+    padding: 104px 12px 120px;
+  }
+
+  .stickers__title {
+    flex-direction: column;
+    gap: 0.065em;
+    font-size: clamp(4.15rem, 21.3vw, 10.4rem);
+    transform: rotate(-2.6deg) translateY(-1vh);
+  }
+
+  .stickers__line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .stickers__line[data-line="0"] {
+    margin-right: 0.24em;
+  }
+
+  .stickers__line[data-line="1"] {
+    margin-left: 0.02em;
+  }
+
+  .stickers__tag {
+    top: 88px;
+    left: 50%;
+    margin-left: -142px;
+    font-size: 10px;
+    padding: 7px 12px 8px;
+    gap: 5px;
+    transform: rotate(-4deg);
+  }
+
+  .stickers__note {
+    right: 21px;
+    bottom: 108px;
+    font-size: 11px;
+    gap: 4px;
+    letter-spacing: 0.08em;
+  }
+
+  .stickers__note svg {
+    width: 32px;
+    height: 24px;
+  }
+
+  .stickers__spark--a {
+    top: 30%;
+    left: 8%;
+    width: 44px;
+  }
+
+  .stickers__spark--b {
+    top: 25%;
+    right: 9%;
+    width: 36px;
+  }
+
+  .stickers__spark--c {
+    bottom: 27%;
+    left: 11%;
+    width: 31px;
+  }
+
+  .stickers__bloom--a {
+    width: 104vw;
+    right: -50vw;
+    top: -31vw;
+  }
+
+  .stickers__bloom--b {
+    width: 120vw;
+    left: -52vw;
+    bottom: -34vw;
+  }
+}
+
+@media (max-width: 350px) {
+  .stickers__title {
+    font-size: 19.8vw;
+  }
+}
+
+@media (max-height: 520px) {
+  .stickers__wrap {
+    padding-top: 48px;
+    padding-bottom: 56px;
+  }
+  .stickers__title {
+    font-size: clamp(3.3rem, 22vh, 7rem);
+    transform: rotate(-2deg);
+  }
+  .stickers__tag {
+    display: none;
+  }
+  .stickers__note {
+    display: none;
+  }
+  .stickers__dots {
+    bottom: 55px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stick {
+    transition: none;
+  }
+}

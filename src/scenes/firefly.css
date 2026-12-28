@@ -1,0 +1,95 @@
+.firefly {
+  --ff-night: #041817;
+  background:
+    radial-gradient(ellipse 92% 66% at 50% 43%, #0e3430 0%, #092522 36%, #051b1a 68%, #031413 100%);
+  color: #f8e8b7;
+  font-family: var(--font-sans);
+}
+
+.firefly__veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 24%, rgba(71, 201, 164, 0.07) 0, transparent 28%),
+    radial-gradient(circle at 82% 74%, rgba(255, 188, 95, 0.055) 0, transparent 30%);
+}
+
+.firefly__canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  touch-action: manipulation;
+}
+
+.firefly__fallback {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  place-content: center;
+  gap: 0.12em;
+  text-align: center;
+  color: #ffd98c;
+  font: italic 400 clamp(3.8rem, 12vw, 10rem) / 1.06 var(--font-display);
+  text-shadow: 0 0 28px rgba(255, 203, 111, 0.44);
+}
+
+.firefly.no-canvas .firefly__fallback {
+  display: grid;
+}
+
+.firefly.no-canvas .firefly__canvas {
+  display: none;
+}
+
+.firefly__caption {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: clamp(104px, 14vh, 130px);
+  width: max-content;
+  max-width: calc(100% - 36px);
+  color: #f0dfb2;
+  font-family: var(--font-serif);
+  font-size: clamp(12.5px, 1.14vw, 15.5px);
+  font-weight: 480;
+  line-height: 1.85;
+  letter-spacing: 0.15em;
+  text-align: center;
+  text-shadow: 0 2px 12px rgba(2, 15, 14, 0.9);
+  transform: translateX(-50%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.firefly__caption span {
+  display: inline;
+}
+
+.firefly.is-calm .firefly__caption {
+  opacity: 0.86 !important;
+  translate: 0 0 !important;
+}
+
+@media (max-width: 700px) {
+  .firefly__caption {
+    bottom: 110px;
+    width: min(86vw, 320px);
+    font-size: 12.5px;
+    line-height: 1.9;
+    letter-spacing: 0.13em;
+  }
+  .firefly__caption span {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .firefly__caption {
+    opacity: 0.86;
+    transform: translateX(-50%);
+  }
+}

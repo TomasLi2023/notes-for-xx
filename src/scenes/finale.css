@@ -1,0 +1,378 @@
+.finale {
+  --finale-bg: #ff8465;
+  --finale-ink: #25151c;
+  --finale-soft: #532f33;
+  background:
+    radial-gradient(ellipse 94% 88% at 50% 43%, #ff9b7e 0%, #ff896b 43%, #ff7c60 100%);
+  color: var(--finale-ink);
+  font-family: var(--font-sans);
+}
+
+.finale__glow {
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  top: 47%;
+  width: min(92vw, 1100px);
+  aspect-ratio: 1.45;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(255, 215, 184, 0.64) 0%, rgba(255, 183, 146, 0.32) 38%, rgba(255, 140, 105, 0) 72%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0.3;
+}
+
+.finale__halo {
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  top: 47%;
+  aspect-ratio: 1;
+  border: 1.15px solid rgba(37, 21, 28, 0.13);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.finale__halo--a {
+  width: min(82vw, 980px);
+}
+
+.finale__halo--b {
+  width: min(64vw, 760px);
+  border-color: rgba(37, 21, 28, 0.085);
+}
+
+.finale__frame {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(82px, 11vh, 110px) 16px clamp(108px, 13.4vh, 126px);
+  text-align: center;
+}
+
+.finale__pre {
+  margin-bottom: clamp(16px, 2.9vh, 28px);
+  color: var(--finale-soft);
+  font-family: var(--font-serif);
+  font-size: clamp(12.5px, 1.14vw, 15px);
+  font-weight: 620;
+  line-height: 1.5;
+  letter-spacing: 0.24em;
+  opacity: 0;
+}
+
+.finale__pre span {
+  display: inline-block;
+  padding-left: 0.24em;
+}
+
+.finale__title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-serif);
+  font-style: normal;
+  font-size: clamp(3.3rem, 16.2vw, 13rem);
+  line-height: 1.035;
+  letter-spacing: -0.035em;
+  color: var(--finale-ink);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.finale__line {
+  display: block;
+  white-space: nowrap;
+}
+
+.finale__line--soft {
+  font-weight: 560;
+  margin-right: 0.05em;
+  letter-spacing: -0.018em;
+}
+
+.finale__line--strong {
+  margin-top: clamp(2px, 0.6vh, 6px);
+  font-weight: 900;
+  letter-spacing: -0.038em;
+  padding-bottom: 0.035em;
+}
+
+.finale__ch {
+  display: inline-block;
+  transform-origin: 50% 86%;
+  will-change: transform, opacity, filter;
+  opacity: 0;
+}
+
+.finale__line--strong .finale__stop {
+  color: var(--finale-soft);
+}
+
+.finale__underline {
+  width: clamp(190px, 31vw, 460px);
+  height: clamp(15px, 1.7vw, 24px);
+  margin-top: clamp(8px, 1.5vh, 15px);
+  margin-left: clamp(30px, 7vw, 130px);
+  overflow: visible;
+  color: var(--finale-ink);
+}
+
+.finale__underline path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+  opacity: 0.78;
+  vector-effect: non-scaling-stroke;
+}
+
+.finale__sign {
+  margin-top: clamp(15px, 2.5vh, 25px);
+  color: var(--finale-ink);
+  font-family: var(--font-sans);
+  font-size: clamp(15px, 1.46vw, 21px);
+  font-weight: 660;
+  line-height: 1.6;
+  letter-spacing: 0.105em;
+  opacity: 0;
+}
+
+.finale__ps {
+  margin-top: clamp(12px, 1.9vh, 18px);
+  color: #4b2a2e;
+  font-family: var(--font-serif);
+  font-size: clamp(12px, 1.06vw, 15px);
+  font-weight: 520;
+  line-height: 1.8;
+  letter-spacing: 0.105em;
+  opacity: 0;
+}
+
+.finale__ps span {
+  margin-right: 0.25em;
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  font-weight: 400;
+  letter-spacing: 0.07em;
+  opacity: 0.8;
+}
+
+.finale__asterisk {
+  position: absolute;
+  z-index: 4;
+  display: inline-grid;
+  place-items: center;
+  color: var(--finale-ink);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  line-height: 1;
+  opacity: 0.68;
+  pointer-events: none;
+  animation: finale-spin 18s linear infinite;
+}
+
+.finale__asterisk--a {
+  top: 24%;
+  left: clamp(24px, 10.5vw, 156px);
+  font-size: clamp(22px, 2.6vw, 38px);
+}
+
+.finale__asterisk--b {
+  right: clamp(28px, 11.5vw, 170px);
+  bottom: 26%;
+  font-size: clamp(16px, 1.9vw, 28px);
+  animation-direction: reverse;
+  animation-duration: 23s;
+  opacity: 0.52;
+}
+
+@keyframes finale-spin {
+  to { rotate: 360deg; }
+}
+
+.finale.is-calm .finale__pre,
+.finale.is-calm .finale__sign,
+.finale.is-calm .finale__ps,
+.finale.is-calm .finale__ch {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+  translate: none !important;
+}
+
+.finale.is-calm .finale__halo {
+  opacity: 1 !important;
+  transform: translate(-50%, -50%) scale(1) !important;
+}
+
+.finale.is-calm .finale__glow {
+  opacity: 0.72 !important;
+  transform: translate(-50%, -50%) scale(1) !important;
+}
+
+.finale.is-calm .finale__underline path {
+  stroke-dashoffset: 0 !important;
+}
+
+.finale.is-calm .finale__asterisk {
+  animation: none !important;
+}
+
+@media (max-width: 700px) {
+  .finale__glow {
+    width: 148vw;
+    aspect-ratio: 1.1;
+    top: 44%;
+  }
+
+  .finale__halo {
+    top: 44%;
+  }
+
+  .finale__halo--a {
+    width: 142vw;
+  }
+
+  .finale__halo--b {
+    width: 104vw;
+  }
+
+  .finale__frame {
+    padding: 90px 14px 108px;
+  }
+
+  .finale__pre {
+    margin-bottom: 20px;
+    font-size: 12px;
+    letter-spacing: 0.19em;
+  }
+
+  .finale__title {
+    font-size: clamp(3.3rem, 16.6vw, 13rem);
+  }
+
+  .finale__underline {
+    width: 182px;
+    height: 16px;
+    margin-top: 9px;
+    margin-left: 46px;
+  }
+
+  .finale__underline path {
+    stroke-width: 2.7;
+  }
+
+  .finale__sign {
+    margin-top: 18px;
+    font-size: 15px;
+    line-height: 1.75;
+    letter-spacing: 0.075em;
+  }
+
+  .finale__ps {
+    margin-top: 14px;
+    max-width: 290px;
+    font-size: 12px;
+    line-height: 1.9;
+    letter-spacing: 0.065em;
+  }
+
+  .finale__asterisk--a {
+    top: 21%;
+    left: 25px;
+    font-size: 23px;
+  }
+
+  .finale__asterisk--b {
+    right: 27px;
+    bottom: 23%;
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 350px) {
+  .finale__title {
+    font-size: 16.4vw;
+  }
+  .finale__sign {
+    font-size: 14px;
+    letter-spacing: 0.04em;
+  }
+  .finale__ps {
+    font-size: 11.5px;
+    letter-spacing: 0.035em;
+  }
+}
+
+@media (max-height: 620px) and (min-width: 701px) {
+  .finale__frame {
+    padding-top: 62px;
+    padding-bottom: 74px;
+  }
+  .finale__title {
+    font-size: clamp(3rem, 17vh, 8rem);
+  }
+  .finale__pre {
+    margin-bottom: 8px;
+  }
+  .finale__sign {
+    margin-top: 8px;
+  }
+  .finale__ps {
+    margin-top: 4px;
+  }
+}
+
+@media (max-height: 560px) {
+  .finale__frame {
+    padding-top: 48px;
+    padding-bottom: 54px;
+  }
+  .finale__title {
+    font-size: clamp(2.4rem, 16.5vh, 6rem);
+    line-height: 1.02;
+  }
+  .finale__pre {
+    margin-bottom: 4px;
+    font-size: 10px;
+  }
+  .finale__underline {
+    margin-top: 2px;
+    height: 10px;
+    width: 150px;
+  }
+  .finale__sign {
+    margin-top: 4px;
+    font-size: 12.5px;
+  }
+  .finale__ps {
+    margin-top: 1px;
+    font-size: 10px;
+    line-height: 1.5;
+  }
+  .finale__asterisk {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .finale__asterisk {
+    animation: none;
+  }
+  .finale__pre,
+  .finale__sign,
+  .finale__ps,
+  .finale__ch {
+    opacity: 1 !important;
+  }
+}

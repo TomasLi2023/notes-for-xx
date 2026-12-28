@@ -1,0 +1,24 @@
+{
+  "name": "xiangxiang-letter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "一份会自动翻页的好朋友来信。",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 4173",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4174",
+    "test:e2e": "node tools/verify.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/dm-mono": "^6.0.0",
+    "@fontsource/ma-shan-zheng": "^6.0.0",
+    "@fontsource/smiley-sans": "^6.0.0",
+    "playwright-core": "^1.66.1",
+    "vite": "^8.4.6"
+  },
+  "dependencies": {
+    "hanzi-writer": "^3.7.3",
+    "hanzi-writer-data": "^2.0.1"
+  }
+}

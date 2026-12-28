@@ -1,0 +1,186 @@
+.foil {
+  --foil-bg: #0c0924;
+  background:
+    radial-gradient(ellipse 70% 64% at 25% 28%, rgba(83, 48, 160, 0.42) 0%, rgba(12, 9, 36, 0) 64%),
+    radial-gradient(ellipse 68% 60% at 81% 70%, rgba(31, 112, 153, 0.28) 0%, rgba(12, 9, 36, 0) 66%),
+    linear-gradient(155deg, #110b2b 0%, #0c0a21 52%, #071326 100%);
+  color: #f6e6fa;
+  font-family: var(--font-sans);
+}
+
+.foil__aurora {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(2px);
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.foil__aurora--a {
+  width: 52vw;
+  height: 32vw;
+  top: -14vw;
+  right: -8vw;
+  background: radial-gradient(ellipse at center, rgba(112, 54, 177, 0.48) 0%, rgba(71, 46, 157, 0.13) 45%, transparent 72%);
+  transform: rotate(14deg);
+}
+
+.foil__aurora--b {
+  width: 50vw;
+  height: 30vw;
+  bottom: -12vw;
+  left: -10vw;
+  background: radial-gradient(ellipse at center, rgba(21, 121, 143, 0.35) 0%, rgba(32, 69, 134, 0.1) 48%, transparent 72%);
+  transform: rotate(-13deg);
+}
+
+.foil__grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.26;
+  background-image: radial-gradient(rgba(255, 225, 255, 0.34) 0.5px, transparent 0.7px);
+  background-size: 6px 6px;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse at 50% 48%, #000 0%, transparent 74%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 48%, #000 0%, transparent 74%);
+}
+
+.foil__canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: none;
+}
+
+.foil.is-metal .foil__canvas {
+  display: block;
+}
+
+.foil__fallback {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 80px 10px 94px;
+  text-align: center;
+  font: italic 400 clamp(4.25rem, 13.4vw, 13.2rem) / 1 var(--font-display);
+  font-synthesis: none;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  filter: drop-shadow(0 0 28px rgba(227, 139, 255, 0.22)) drop-shadow(0 14px 20px rgba(1, 4, 22, 0.5));
+}
+
+.foil.is-fallback .foil__fallback {
+  display: flex;
+}
+
+.foil.is-metal .foil__fallback {
+  display: none;
+}
+
+.foil__fallback span {
+  display: inline-block;
+  color: transparent;
+  background: linear-gradient(108deg, #ffd3a4 0%, #ff88b7 17%, #c8abff 34%, #8de9ed 51%, #fff0bd 67%, #ff9ebd 83%, #b2b3ff 100%);
+  background-size: 230% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: foil-sheen 8s ease-in-out infinite alternate;
+}
+
+@keyframes foil-sheen {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+.foil__foot {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: clamp(105px, 14vh, 130px);
+  width: max-content;
+  max-width: calc(100% - 36px);
+  transform: translateX(-50%);
+  color: #eadffc;
+  font-family: var(--font-serif);
+  font-size: clamp(12.5px, 1.1vw, 15px);
+  font-weight: 480;
+  line-height: 1.8;
+  letter-spacing: 0.16em;
+  text-align: center;
+  text-shadow: 0 2px 14px rgba(7, 5, 28, 0.9);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.foil.is-metal .foil__foot {
+  opacity: 1;
+}
+
+.foil.is-metal.is-calm .foil__foot,
+.foil.is-fallback.is-calm .foil__foot {
+  opacity: 0.72 !important;
+}
+
+.foil.is-fallback .foil__foot {
+  opacity: 0.68;
+}
+
+@media (max-width: 780px) {
+  .foil__fallback {
+    flex-direction: column;
+    gap: 0.12em;
+    padding: 94px 12px 108px;
+    font-size: clamp(4.2rem, 21.3vw, 10.4rem);
+    line-height: 0.95;
+  }
+  .foil__fallback span:last-child {
+    margin-left: 0.05em;
+  }
+  .foil__foot {
+    bottom: 110px;
+    font-size: 12px;
+    letter-spacing: 0.11em;
+  }
+  .foil__aurora--a {
+    width: 138vw;
+    height: 90vw;
+    top: -38vw;
+    right: -52vw;
+  }
+  .foil__aurora--b {
+    width: 140vw;
+    height: 95vw;
+    bottom: -42vw;
+    left: -45vw;
+  }
+}
+
+@media (max-height: 520px) {
+  .foil__fallback {
+    flex-direction: row;
+    font-size: clamp(3.5rem, 23vh, 8rem);
+    padding-bottom: 54px;
+  }
+  .foil__foot {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .foil__fallback span {
+    animation: none;
+    background-position: 38% 50%;
+  }
+}
+
+.foil.is-calm .foil__fallback span {
+  animation: none;
+  background-position: 38% 50%;
+}

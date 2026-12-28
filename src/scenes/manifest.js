@@ -1,0 +1,88 @@
+// Chapter order, pacing and art direction for the two runnable cuts.
+// A scene module is discovered by filename; only implemented chapters appear.
+export const SCENES = [
+  {
+    id: 'opener',
+    label: '先打个直球',
+    duration: 6200,
+    bg: '#FFE94A',
+    fg: '#171512',
+    origin: [0.83, 0.65],
+  },
+  {
+    id: 'chat',
+    label: '打了又删',
+    duration: 8800,
+    bg: '#2451F3',
+    fg: '#FFF9EF',
+    origin: [0.67, 0.67],
+    hint: '轻触输入框，可以替 TA 按下发送',
+  },
+  {
+    id: 'receipt',
+    label: '嘴硬小票',
+    duration: 7100,
+    bg: '#171B22',
+    fg: '#FFF7E8',
+    origin: [0.68, 0.35],
+    hint: '戳一下小票，再给真心话盖个章',
+  },
+  {
+    id: 'wave',
+    label: '彩虹人浪',
+    duration: 6000,
+    bg: '#FFF6E9',
+    fg: '#171421',
+    origin: [0.94, 0.44],
+    hint: '划过色块，或者点一下，让字为你起身',
+  },
+  {
+    id: 'stickers',
+    label: '真心话贴纸',
+    duration: 6050,
+    bg: '#DECFFF',
+    fg: '#261749',
+    origin: [0.84, 0.54],
+    hint: '点一下贴纸，它会开心地晃两下',
+  },
+  {
+    id: 'firefly',
+    label: '萤火成字',
+    duration: 7900,
+    bg: '#041817',
+    fg: '#F0DFB2',
+    origin: [0.79, 0.47],
+    hint: '轻触画面，让萤火虫再飞一次',
+  },
+  {
+    id: 'foil',
+    label: '会反光的真心话',
+    duration: 6200,
+    bg: '#0C0924',
+    fg: '#F6E6FA',
+    origin: [0.82, 0.49],
+    hint: '移动指尖，让金属字面泛起涟漪',
+  },
+  {
+    id: 'brush',
+    label: '一笔一画',
+    duration: 10200,
+    bg: '#F5EAD2',
+    fg: '#1B2944',
+    origin: [0.79, 0.48],
+  },
+  {
+    id: 'finale',
+    label: '最后，认真说',
+    duration: 8200,
+    bg: '#FF8465',
+    fg: '#25151C',
+    origin: [0.785, 0.545],
+    hint: '戳一下这句话，它会认真地点点头',
+  },
+];
+
+export const CUTS = {
+  rich: ['opener', 'chat', 'receipt', 'wave', 'stickers', 'firefly', 'foil', 'brush', 'finale'],
+  slow: ['opener', 'chat', 'firefly', 'brush', 'finale'],
+};
