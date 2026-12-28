@@ -8,12 +8,12 @@
     "dev": "vite --host 127.0.0.1 --port 4173",
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1 --port 4174",
-    "test:e2e": "node tools/verify.mjs"
+    "deploy:cloudflare": "wrangler pages deploy dist --project-name=notes-for-xx --branch=main --commit-dirty=true",
+    "deploy:github": "node tools/deploy-gh.mjs",
+    "verify:cycle": "node tools/cycle-public.mjs"
   },
   "devDependencies": {
     "@fontsource/dm-mono": "^6.0.0",
-    "@fontsource/ma-shan-zheng": "^6.0.0",
-    "@fontsource/smiley-sans": "^6.0.0",
     "playwright-core": "^1.66.1",
     "vite": "^8.4.6",
     "wrangler": "^4.177.0"
