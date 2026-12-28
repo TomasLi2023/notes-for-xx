@@ -1,7 +1,7 @@
 import './opener.css';
 
 const CHARS_1 = ['想', '想', '，'];
-const CHARS_2 = ['我', '喜', '欢', '你', '。'];
+const CHARS_2 = ['我', '喜', '欢', '你'];
 
 function span(ch, cls = '') {
   const s = document.createElement('span');
@@ -25,14 +25,14 @@ export default class Opener {
     this.el = document.createElement('section');
     this.el.className = 'scene opener';
     this.el.dataset.scene = 'opener';
-    this.el.setAttribute('aria-label', '第一幕，先打个直球：想想，我喜欢你。');
+    this.el.setAttribute('aria-label', '第一幕，先打个直球：想想，我喜欢你');
     this.el.innerHTML = `
       <div class="opener__sun" aria-hidden="true"></div>
       <div class="opener__noise" aria-hidden="true"></div>
       <canvas class="opener__fx" aria-hidden="true"></canvas>
       <div class="opener__layout">
         <p class="opener__pre"><span class="opener__asterisk" aria-hidden="true">✳</span> 有件事，想跟你说很久了</p>
-        <h1 class="opener__title" aria-label="想想，我喜欢你。">
+        <h1 class="opener__title" aria-label="想想，我喜欢你">
           <span class="opener__line opener__line--a"></span>
           <span class="opener__line opener__line--b"></span>
         </h1>
@@ -51,7 +51,7 @@ export default class Opener {
       this.chars.push({ el: s, line: 0, i });
     });
     CHARS_2.forEach((ch, i) => {
-      const s = span(ch, ch === '。' ? 'is-punct is-stop' : '');
+      const s = span(ch, '');
       this.lines[1].append(s);
       this.chars.push({ el: s, line: 1, i });
     });
@@ -127,10 +127,10 @@ export default class Opener {
   idleAnimations() {
     const sun = this.el.querySelector('.opener__sun');
     sun.animate(
-      [{ transform: 'translate(50%, -50%) scale(1)' }, { transform: 'translate(50%, -50%) scale(1.045)' }, { transform: 'translate(50%, -50%) scale(1)' }],
+      [{ transform: 'translate(-50%, -50%) scale(1)' }, { transform: 'translate(-50%, -50%) scale(1.045)' }, { transform: 'translate(-50%, -50%) scale(1)' }],
       { duration: 5200, iterations: Infinity, easing: 'ease-in-out' }
     );
-    for (const mark of this.el.querySelectorAll('.opener__line .is-stop, .opener__line .is-comma')) {
+    for (const mark of this.el.querySelectorAll('.opener__line .is-comma')) {
       mark.animate(
         [{ transform: 'scale(1) rotate(0)' }, { transform: 'scale(1.09) rotate(4deg)' }, { transform: 'scale(1) rotate(0)' }],
         { duration: 2800, iterations: Infinity, easing: 'ease-in-out', delay: 2000 }

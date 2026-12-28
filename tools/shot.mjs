@@ -1,6 +1,6 @@
 import { chromium } from 'playwright-core';
 import fs from 'node:fs';
-const exe = process.env.LOCALAPPDATA + '\\ms-playwright\\chromium-1255\\chrome-win64\\chrome.exe';
+const exe = process.env['ProgramFiles(x86)'] + '\\Microsoft\\Edge\\Application\\msedge.exe';
 const browser = await chromium.launch({ executablePath: exe, headless: true, args: ['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'] });
 const target = process.argv[2] || 'http://127.0.0.1:4173/';
 const name = process.argv[3] || 'opener';

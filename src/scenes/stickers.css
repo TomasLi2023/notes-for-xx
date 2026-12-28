@@ -61,7 +61,7 @@
   justify-content: center;
   flex-wrap: nowrap;
   gap: 0.01em;
-  font: italic 400 clamp(5rem, 12.45vw, 12.8rem) / 0.9 var(--font-display);
+  font: italic 400 clamp(5rem, 14.1vw, 14.5rem) / 0.9 var(--font-display);
   font-synthesis: none;
   transform: rotate(-2.2deg) translateY(-1.4vh);
   white-space: nowrap;
@@ -241,7 +241,7 @@
   .stickers__title {
     flex-direction: column;
     gap: 0.065em;
-    font-size: clamp(4.15rem, 21.3vw, 10.4rem);
+    font-size: clamp(4.25rem, 25.4vw, 12rem);
     transform: rotate(-2.6deg) translateY(-1vh);
   }
 
@@ -252,11 +252,12 @@
   }
 
   .stickers__line[data-line="0"] {
-    margin-right: 0.24em;
+    margin-right: 0;
+    margin-left: 0.26em;
   }
 
   .stickers__line[data-line="1"] {
-    margin-left: 0.02em;
+    margin-left: 0;
   }
 
   .stickers__tag {

@@ -2,7 +2,7 @@ import './finale.css';
 
 const LINES = [
   { text: '想想，', cls: 'finale__line finale__line--soft' },
-  { text: '我喜欢你。', cls: 'finale__line finale__line--strong' },
+  { text: '我喜欢你', cls: 'finale__line finale__line--strong' },
 ];
 
 export default class Finale {
@@ -13,14 +13,14 @@ export default class Finale {
     this.el = document.createElement('section');
     this.el.className = 'scene finale';
     this.el.dataset.scene = 'finale';
-    this.el.setAttribute('aria-label', '第九幕，最后认真说一次：想想，我喜欢你。');
+    this.el.setAttribute('aria-label', '第九幕，最后认真说一次：想想，我喜欢你');
     this.el.innerHTML = `
       <div class="finale__halo finale__halo--a" aria-hidden="true"></div>
       <div class="finale__halo finale__halo--b" aria-hidden="true"></div>
       <div class="finale__glow" aria-hidden="true"></div>
       <div class="finale__frame">
         <p class="finale__pre"><span>前面那些，都是铺垫。</span></p>
-        <h2 class="finale__title" aria-label="想想，我喜欢你。">
+        <h2 class="finale__title" aria-label="想想，我喜欢你">
           ${LINES.map((l) => `<span class="${l.cls}" data-text="${l.text}"></span>`).join('')}
         </h2>
         <svg class="finale__underline" viewBox="0 0 460 24" aria-hidden="true" preserveAspectRatio="none">
@@ -31,7 +31,7 @@ export default class Finale {
       </div>
       <span class="finale__asterisk finale__asterisk--a" aria-hidden="true">✳</span>
       <span class="finale__asterisk finale__asterisk--b" aria-hidden="true">✳</span>
-      <p class="sr-only">前面那些，都是铺垫。想想，我喜欢你。不是玩笑，是好朋友的真心话。P.S. 别装没看见，记得回我消息。</p>
+      <p class="sr-only">前面那些，都是铺垫。想想，我喜欢你 ——不是玩笑，是好朋友的真心话。P.S. 别装没看见，记得回我消息。</p>
     `;
     this.title = this.el.querySelector('.finale__title');
     this.lines = [...this.el.querySelectorAll('.finale__line')];
@@ -42,7 +42,6 @@ export default class Finale {
         s.className = 'finale__ch';
         s.textContent = ch;
         s.setAttribute('aria-hidden', 'true');
-        if (ch === '。') s.classList.add('finale__stop');
         this.lines[li].append(s);
         this.chars.push({ el: s, line: li, i });
       });

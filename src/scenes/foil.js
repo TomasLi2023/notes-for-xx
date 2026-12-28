@@ -119,14 +119,14 @@ export default class Foil {
     this.el = document.createElement('section');
     this.el.className = 'scene foil is-fallback';
     this.el.dataset.scene = 'foil';
-    this.el.setAttribute('aria-label', '第七幕，会反光的真心话：想想，我喜欢你。');
+    this.el.setAttribute('aria-label', '第七幕，会反光的真心话：想想，我喜欢你');
     this.el.innerHTML = `
       <div class="foil__aurora foil__aurora--a" aria-hidden="true"></div>
       <div class="foil__aurora foil__aurora--b" aria-hidden="true"></div>
       <div class="foil__grain" aria-hidden="true"></div>
       <canvas class="foil__canvas" aria-hidden="true"></canvas>
-      <div class="foil__fallback" aria-hidden="true"><span>想想，</span><span>我喜欢你。</span></div>
-      <h2 class="sr-only">想想，我喜欢你。</h2>
+      <div class="foil__fallback" aria-hidden="true"><span>想想，</span><span>我喜欢你</span></div>
+      <h2 class="sr-only">想想，我喜欢你</h2>
       <p class="foil__foot" aria-hidden="true">不是反光，是藏不住的真心话。</p>
     `;
     this.canvas = this.el.querySelector('.foil__canvas');
@@ -135,7 +135,7 @@ export default class Foil {
   }
 
   async start() {
-    try { await document.fonts.load('400 100px "Smiley Sans"', '想想，我喜欢你。'); } catch { /* Face fallback. */ }
+    try { await document.fonts.load('400 100px "Smiley Sans"', '想想，我喜欢你'); } catch { /* Face fallback. */ }
     this.el.addEventListener('pointermove', this.onMove, { passive: true });
     this.el.addEventListener('pointerdown', this.onDown, { passive: true });
     window.addEventListener('resize', this.onResize, { passive: true });
@@ -265,8 +265,8 @@ export default class Foil {
     x.fillStyle = '#fff';
     x.textAlign = 'center';
     x.textBaseline = 'middle';
-    const lines = compact ? ['想想，', '我喜欢你。'] : ['想想，我喜欢你。'];
-    const longest = compact ? '我喜欢你。' : '想想，我喜欢你。';
+    const lines = compact ? ['想想，', '我喜欢你'] : ['想想，我喜欢你'];
+    const longest = compact ? '我喜欢你' : '想想，我喜欢你';
     x.font = '400 100px "Smiley Sans", sans-serif';
     const width100 = x.measureText(longest).width || 500;
     const fontSize = Math.min((W * (compact ? 0.865 : 0.86)) / width100 * 100, compact ? 150 : 260);

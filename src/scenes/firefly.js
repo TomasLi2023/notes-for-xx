@@ -33,13 +33,13 @@ export default class Firefly {
     this.el = document.createElement('section');
     this.el.className = 'scene firefly';
     this.el.dataset.scene = 'firefly';
-    this.el.setAttribute('aria-label', '第六幕，萤火成字：想想，我喜欢你。');
+    this.el.setAttribute('aria-label', '第六幕，萤火成字：想想，我喜欢你');
     this.el.innerHTML = `
       <div class="firefly__veil" aria-hidden="true"></div>
       <canvas class="firefly__canvas" aria-hidden="true"></canvas>
-      <div class="firefly__fallback" aria-hidden="true"><span>想想，</span><span>我喜欢你。</span></div>
+      <div class="firefly__fallback" aria-hidden="true"><span>想想，</span><span>我喜欢你</span></div>
       <p class="firefly__caption">攒了很久的勇气，<span>刚好够拼成这句话。</span></p>
-      <h2 class="sr-only">想想，我喜欢你。</h2>
+      <h2 class="sr-only">想想，我喜欢你</h2>
     `;
     this.canvas = this.el.querySelector('.firefly__canvas');
     this.c = this.canvas.getContext('2d');
@@ -50,7 +50,7 @@ export default class Firefly {
   async start() {
     this.stopped = false;
     try {
-      await document.fonts.load('400 100px "Smiley Sans"', '想想，我喜欢你。');
+      await document.fonts.load('400 100px "Smiley Sans"', '想想，我喜欢你');
     } catch { /* Fallback face still renders. */ }
     if (this.stopped) return;
     this.el.addEventListener('pointerdown', this.onTap);
@@ -121,7 +121,7 @@ export default class Firefly {
     x.fillStyle = '#fff';
     x.textAlign = 'center';
     x.textBaseline = 'middle';
-    const lines = compact ? ['想想，', '我喜欢你。'] : ['想想，我喜欢你。'];
+    const lines = compact ? ['想想，', '我喜欢你'] : ['想想，我喜欢你'];
     const longest = lines.reduce((a, b) => (b.length > a.length ? b : a), '');
     const maxWidth = W * (compact ? 0.865 : 0.845);
     let fontSize = 100;

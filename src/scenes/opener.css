@@ -24,13 +24,13 @@
 .opener__sun {
   position: absolute;
   z-index: 0;
-  top: 48%;
-  right: 0;
-  width: min(68vw, 960px);
+  top: 47%;
+  left: 50%;
+  width: min(54vw, 860px);
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--opener-hot);
-  transform: translate(50%, -50%);
+  transform: translate(-50%, -50%);
   opacity: 0.96;
   pointer-events: none;
 }
@@ -50,16 +50,20 @@
   z-index: 2;
   display: flex;
   flex-direction: column;
+  align-items: center;
   justify-content: center;
   padding: clamp(88px, 12vh, 132px) clamp(22px, 5.4vw, 88px) clamp(104px, 15vh, 144px);
+  text-align: center;
 }
 
 .opener__pre {
   display: flex;
   align-items: center;
   gap: 0.72em;
-  align-self: flex-start;
-  margin: 0 0 clamp(12px, 2.6vh, 30px) 0.5vw;
+  align-self: center;
+  justify-content: center;
+  margin: 0 0 clamp(12px, 2.6vh, 30px);
+  padding-left: 0.14em;
   font-family: var(--font-serif);
   font-size: clamp(13px, 1.45vw, 20px);
   font-weight: 620;
@@ -89,7 +93,7 @@
   z-index: 2;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   font-family: var(--font-display);
   font-style: italic;
   font-weight: 400;
@@ -107,17 +111,19 @@
   padding: 0.075em 0.18em 0.16em 0.035em;
   margin: -0.075em -0.12em -0.115em -0.035em;
   white-space: nowrap;
-  font-size: clamp(4.15rem, 13.3vw, 13.1rem);
+  font-size: clamp(5.4rem, 16.2vw, 17rem);
   will-change: translate;
 }
 
 .opener__line--a {
   color: var(--opener-ink);
+  /* The comma spends most of its em box on trailing whitespace; nudge its ink onto the axis. */
+  margin-left: 0.566em;
 }
 
 .opener__line--b {
   margin-top: 0.105em;
-  margin-left: clamp(0px, 3.6vw, 68px);
+  margin-left: 0;
 }
 
 .opener__ch {
@@ -132,20 +138,17 @@
 
 .opener__ch.is-comma {
   margin-left: -0.095em;
-  color: var(--opener-hot);
-}
-
-.opener__ch.is-stop {
   color: var(--opener-ink);
-  margin-left: -0.095em;
 }
 
 .opener__foot {
   display: flex;
   align-items: center;
+  align-self: center;
+  justify-content: center;
   gap: clamp(12px, 2.1vw, 30px);
   margin-top: clamp(20px, 4vh, 44px);
-  margin-left: clamp(4px, 22vw, 380px);
+  margin-left: 0;
 }
 
 .opener__tag {
@@ -246,30 +249,40 @@
 
 @media (max-width: 700px) {
   .opener__sun {
-    top: 39%;
-    right: -8%;
-    width: 78vw;
+    top: 45%;
+    right: auto;
+    left: 50%;
+    width: 92vw;
   }
 
   .opener__layout {
     justify-content: center;
-    padding: 96px 0 112px 22px;
+    align-items: center;
+    padding: 96px 0 112px;
+    text-align: center;
   }
 
   .opener__pre {
-    margin-left: 5px;
+    align-self: center;
+    justify-content: center;
+    margin-left: 0;
+    padding-left: 0.09em;
     margin-bottom: 17px;
     font-size: 12.5px;
     letter-spacing: 0.09em;
   }
 
   .opener__line {
-    font-size: clamp(3.55rem, 17.25vw, 7rem);
+    font-size: clamp(4.1rem, 26.4vw, 9rem);
   }
 
   .opener__line--b {
-    margin-left: 0.14em;
+    margin-left: 0;
     margin-top: 0.14em;
+  }
+
+  .opener__title {
+    align-items: center;
   }
 
   .opener__stamp {
@@ -289,9 +302,11 @@
   }
 
   .opener__foot {
+    align-self: center;
+    justify-content: center;
     gap: 12px;
     margin-top: 25px;
-    margin-left: 7px;
+    margin-left: 0;
   }
 
   .opener__tag {

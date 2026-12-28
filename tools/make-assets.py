@@ -60,13 +60,13 @@ def share_card() -> None:
     d.text((70, 49), "TO:", font=mono, fill=INK)
     d.text((112, 46), "想想", font=ImageFont.truetype(str(NOTO_SANS), 26), fill=INK)
     d.ellipse((181, 58, 190, 67), fill=INK)
-    f1 = ImageFont.truetype(str(SMILEY), 154)
-    f2 = ImageFont.truetype(str(SMILEY), 199)
+    f1 = ImageFont.truetype(str(SMILEY), 162)
+    f2 = ImageFont.truetype(str(SMILEY), 222)
     # Measure from real ink boxes to visually align the two lines.
-    d.text((64, 126), "想想", font=f1, fill=INK)
+    d.text((64, 116), "想想", font=f1, fill=INK)
     x1 = 64 + d.textlength("想想", font=f1)
-    d.text((x1 - 17, 126), "，", font=f1, fill=TOMATO)
-    d.text((102, 312), "我喜欢你。", font=f2, fill=INK)
+    d.text((x1 - 17, 116), "，", font=f1, fill=TOMATO)
+    d.text((102, 296), "我喜欢你", font=f2, fill=INK)
     # Tags.
     f_tag = ImageFont.truetype(str(NOTO_SANS), 24)
     tag = "好朋友限定 · 真心话不掺水"

@@ -78,7 +78,7 @@
   align-items: center;
   font-family: var(--font-serif);
   font-style: normal;
-  font-size: clamp(3.3rem, 16.2vw, 13rem);
+  font-size: clamp(3.6rem, 18vw, 17rem);
   line-height: 1.035;
   letter-spacing: -0.035em;
   color: var(--finale-ink);
@@ -109,10 +109,6 @@
   transform-origin: 50% 86%;
   will-change: transform, opacity, filter;
   opacity: 0;
-}
-
-.finale__line--strong .finale__stop {
-  color: var(--finale-soft);
 }
 
 .finale__underline {
@@ -258,7 +254,7 @@
   }
 
   .finale__title {
-    font-size: clamp(3.3rem, 16.6vw, 13rem);
+    font-size: clamp(3.6rem, 19.2vw, 17rem);
   }
 
   .finale__underline {
@@ -302,7 +298,7 @@
 
 @media (max-width: 350px) {
   .finale__title {
-    font-size: 16.4vw;
+    font-size: 19vw;
   }
   .finale__sign {
     font-size: 14px;

@@ -8,7 +8,6 @@ const GLYPHS = [
   { ch: '喜', bg: '#77D2FA', fg: '#171421' },
   { ch: '欢', bg: '#3157F5', fg: '#FFF7E8' },
   { ch: '你', bg: '#FFA0BC', fg: '#171421' },
-  { ch: '。', bg: '#FFF1C9', fg: '#FF5738' },
 ];
 
 const clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
@@ -39,7 +38,7 @@ export default class Wave {
     this.el = document.createElement('section');
     this.el.className = 'scene wave';
     this.el.dataset.scene = 'wave';
-    this.el.setAttribute('aria-label', '第四幕，彩虹人浪：想想，我喜欢你。');
+    this.el.setAttribute('aria-label', '第四幕，彩虹人浪：想想，我喜欢你');
     const grid = document.createElement('div');
     grid.className = 'wave__grid';
     grid.setAttribute('aria-hidden', 'true');
@@ -52,7 +51,7 @@ export default class Wave {
       const glyph = document.createElement('span');
       glyph.className = 'wave__glyph';
       glyph.textContent = g.ch;
-      if (g.ch === '，' || g.ch === '。') glyph.classList.add('wave__glyph--punct');
+      if (g.ch === '，') glyph.classList.add('wave__glyph--punct');
       tile.append(glyph);
       const edge = document.createElement('span');
       edge.className = 'wave__edge';
@@ -64,7 +63,7 @@ export default class Wave {
     this.el.append(grid);
     const sr = document.createElement('h2');
     sr.className = 'sr-only';
-    sr.textContent = '想想，我喜欢你。';
+    sr.textContent = '想想，我喜欢你';
     this.el.append(sr);
   }
 

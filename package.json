@@ -15,7 +15,8 @@
     "@fontsource/ma-shan-zheng": "^6.0.0",
     "@fontsource/smiley-sans": "^6.0.0",
     "playwright-core": "^1.66.1",
-    "vite": "^8.4.6"
+    "vite": "^8.4.6",
+    "wrangler": "^4.177.0"
   },
   "dependencies": {
     "hanzi-writer": "^3.7.3",

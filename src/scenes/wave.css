@@ -15,7 +15,7 @@
   right: 0;
   height: calc(100% - 78px);
   display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   grid-template-rows: minmax(0, 1fr);
   overflow: hidden;
 }
@@ -47,7 +47,7 @@
   font-style: italic;
   font-weight: 400;
   font-synthesis: none;
-  font-size: clamp(5rem, 14vw, 16rem);
+  font-size: clamp(5.2rem, 16vw, 18rem);
   line-height: 0.8;
   letter-spacing: -0.035em;
   transform-origin: 50% 52%;
@@ -57,16 +57,12 @@
 }
 
 .wave__glyph--punct {
-  font-size: clamp(5rem, 14vw, 16rem);
+  font-size: clamp(5.2rem, 16vw, 18rem);
   margin-left: -0.12em;
 }
 
 .wave__tile:nth-child(6) .wave__glyph {
   text-shadow: 0 0.045em 0.06em rgba(0, 0, 0, 0.3);
-}
-
-.wave__tile:nth-child(8) .wave__glyph {
-  text-shadow: none;
 }
 
 .wave__edge {
@@ -95,18 +91,12 @@
 @media (max-width: 780px) {
   .wave__grid {
     height: calc(100% - 96px);
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    grid-template-rows: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr);
   }
 
   .wave__glyph {
-    font-size: clamp(4.65rem, 24.5vw, 12rem);
-  }
-
-  .wave__tile:nth-child(1) .wave__glyph,
-  .wave__tile:nth-child(2) .wave__glyph,
-  .wave__tile:nth-child(3) .wave__glyph {
-    margin-right: -0.06em;
+    font-size: clamp(2.6rem, 16.2vw, 8rem);
   }
 
   .wave__edge {
@@ -115,8 +105,16 @@
     font-size: 8px;
   }
 
+  .wave__edge {
+    left: 5px;
+    right: auto;
+    bottom: 10px;
+    font-size: 7px;
+    letter-spacing: 0.03em;
+  }
   .wave__tile:nth-child(even) .wave__edge {
-    right: 11px;
+    right: 5px;
+    left: auto;
   }
 }
 
@@ -129,7 +127,7 @@
 @media (orientation: landscape) and (max-height: 520px) {
   .wave__grid {
     height: calc(100% - 52px);
-    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-columns: repeat(7, minmax(0, 1fr));
     grid-template-rows: minmax(0, 1fr);
   }
   .wave__glyph {

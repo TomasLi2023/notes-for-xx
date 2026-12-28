@@ -26,22 +26,24 @@ export default class Brush {
     this.el = document.createElement('section');
     this.el.className = 'scene brush';
     this.el.dataset.scene = 'brush';
-    this.el.setAttribute('aria-label', '第八幕，一笔一画：想想，我喜欢你。');
+    this.el.setAttribute('aria-label', '第八幕，一笔一画：想想，我喜欢你');
     this.el.innerHTML = `
       <div class="brush__paper" aria-hidden="true"></div>
       <div class="brush__frame">
         <div class="brush__eyebrow" aria-hidden="true"><span>好 朋 友 字 帖</span><i></i><span>真 心 话 练 习</span></div>
-        <h2 class="brush__text" aria-label="想想，我喜欢你。">
+        <h2 class="brush__text" aria-label="想想，我喜欢你">
           <span class="brush__line brush__line--a" aria-hidden="true"></span>
           <span class="brush__line brush__line--b" aria-hidden="true"></span>
         </h2>
         <div class="brush__foot">
           <p class="brush__caption">有些话，写下来比说出来容易。</p>
-          <p class="brush__sign">—— 你的好朋友</p>
-          <div class="brush__seal" aria-hidden="true"><span>好朋友</span><small>真心实意</small></div>
+          <div class="brush__sigrow">
+            <p class="brush__sign">—— 你的好朋友</p>
+            <div class="brush__seal" aria-hidden="true"><span>好朋友</span><small>真心实意</small></div>
+          </div>
         </div>
       </div>
-      <p class="sr-only">有些话，写下来比说出来容易。一个字一个字认真写的是：想想，我喜欢你。——你的好朋友。</p>
+      <p class="sr-only">有些话，写下来比说出来容易。一个字一个字认真写的是：想想，我喜欢你 ——你的好朋友。</p>
     `;
     this.textEl = this.el.querySelector('.brush__text');
     this.lines = [this.el.querySelector('.brush__line--a'), this.el.querySelector('.brush__line--b')];
@@ -57,8 +59,6 @@ export default class Brush {
     wrap.className = `brush__punct brush__punct--${kind}`;
     if (kind === 'comma') {
       wrap.innerHTML = `<svg viewBox="0 0 30 42" aria-hidden="true"><path d="M14.5 3.5c5.8.6 10.8 4.5 10.4 11.3-.5 8.5-6.9 17.1-17.4 23.7 4.2-7.8 6-13.8 4.4-19.8-1.1-4.2-6.4-4.5-5.3-9.8.5-2.5 3.3-5.4 7.9-5.4Z" fill="currentColor"/></svg>`;
-    } else {
-      wrap.innerHTML = `<svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="10.6" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" pathLength="100"/></svg>`;
     }
     this.lines[lineIndex].append(wrap);
     return wrap;
@@ -100,7 +100,6 @@ export default class Brush {
       this.cells.push({ ...item, cell, target });
     });
     this.comma = this.addPunctuation(0, 'comma');
-    this.stop = this.addPunctuation(1, 'period');
   }
 
   setupWriters() {
@@ -153,12 +152,6 @@ export default class Brush {
         { opacity: 1, transform: 'translateY(0) scale(1) rotate(0deg)' },
       ],
       { duration: 360, easing: 'cubic-bezier(.22,.9,.3,1)', fill: 'both' }
-    );
-    const ring = this.stop.querySelector('circle');
-    this.stop.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, delay: 150, fill: 'both', easing: 'ease-out' });
-    ring.animate(
-      [{ strokeDashoffset: 100 }, { strokeDashoffset: 0 }],
-      { duration: 520, delay: 150, fill: 'both', easing: 'cubic-bezier(.2,.72,.22,1)' }
     );
     this.caption.animate([{ opacity: 0, translate: '0 12px' }, { opacity: 1, translate: '0 0' }], { duration: 800, delay: 140, fill: 'both', easing: 'cubic-bezier(.16,1,.3,1)' });
     this.sign.animate([{ opacity: 0, translate: '14px 0' }, { opacity: 1, translate: '0 0' }], { duration: 860, delay: 420, fill: 'both', easing: 'cubic-bezier(.16,1,.3,1)' });

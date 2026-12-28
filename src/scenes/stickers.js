@@ -8,7 +8,6 @@ const STICKS = [
   { ch: '喜', line: 1, color: '#E63878', rot: 4, y: 0.018, fx: -0.12, fy: 0.9, r0: 70 },
   { ch: '欢', line: 1, color: '#008D74', rot: -3.5, y: 0.04, fx: 0.34, fy: 0.82, r0: 110 },
   { ch: '你', line: 1, color: '#F06A18', rot: 5.5, y: -0.02, fx: 0.74, fy: 0.46, r0: 62 },
-  { ch: '。', line: 1, color: '#F24A2E', rot: 8, y: 0.06, fx: 0.92, fy: -0.2, r0: 130 },
 ];
 
 export default class Stickers {
@@ -19,7 +18,7 @@ export default class Stickers {
     this.el = document.createElement('section');
     this.el.className = 'scene stickers';
     this.el.dataset.scene = 'stickers';
-    this.el.setAttribute('aria-label', '第五幕，真心话贴纸：想想，我喜欢你。');
+    this.el.setAttribute('aria-label', '第五幕，真心话贴纸：想想，我喜欢你');
     this.el.innerHTML = `
       <div class="stickers__bloom stickers__bloom--a" aria-hidden="true"></div>
       <div class="stickers__bloom stickers__bloom--b" aria-hidden="true"></div>
@@ -35,7 +34,7 @@ export default class Stickers {
       </div>
       <div class="stickers__tag" aria-hidden="true"><span class="stickers__tag-dot"></span>好朋友限定 · 真心话不掺水</div>
       <div class="stickers__wrap">
-        <h2 class="stickers__title" aria-label="想想，我喜欢你。">
+        <h2 class="stickers__title" aria-label="想想，我喜欢你">
           <span class="stickers__line" data-line="0"></span>
           <span class="stickers__line" data-line="1"></span>
         </h2>
@@ -53,7 +52,7 @@ export default class Stickers {
       node.style.setProperty('--rot', `${s.rot}deg`);
       node.style.setProperty('--ny', `${s.y}em`);
       node.innerHTML = `<span class="stick__back" aria-hidden="true">${s.ch}</span><span class="stick__front" aria-hidden="true">${s.ch}</span>`;
-      if (s.ch === '，' || s.ch === '。') node.classList.add('stick--punct');
+      if (s.ch === '，') node.classList.add('stick--punct');
       this.lines[s.line].append(node);
       this.stickers.push({ node, ...s });
     });

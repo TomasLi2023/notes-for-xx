@@ -235,7 +235,7 @@
   display: block;
   margin: 4px 0 5px;
   color: var(--r-ink);
-  font: italic 400 clamp(2.16rem, 9.4vw, 3rem) / 1.25 var(--font-display);
+  font: italic 400 clamp(2.35rem, 10.6vw, 3.36rem) / 1.25 var(--font-display);
   letter-spacing: -0.03em;
   white-space: nowrap;
 }
@@ -438,7 +438,7 @@
     font-size: 20px;
   }
   .receipt__hero strong {
-    font-size: clamp(2.17rem, 9.8vw, 2.75rem);
+    font-size: clamp(2.32rem, 10.5vw, 3.25rem);
     margin-top: 4px;
   }
   .receipt__items,
@@ -481,7 +481,7 @@
     padding: 4px 0;
   }
   .receipt__hero strong {
-    font-size: 2.65rem;
+    font-size: 2.96rem;
   }
   .receipt__items {
     line-height: 1.38;
@@ -530,7 +530,7 @@
     padding: 1px 0;
   }
   .receipt__hero strong {
-    font-size: 1.95rem;
+    font-size: 2.16rem;
     margin: 1px 0 2px;
   }
   .receipt__tiny {
