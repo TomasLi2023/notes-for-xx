@@ -1,0 +1,38 @@
+var e=[{text:`在吗？`,typeStart:300,typeStep:125,deleteStart:1180,deleteStep:72,hideAt:1680},{text:`有件大事想跟你说`,typeStart:1730,typeStep:112,deleteStart:3230,deleteStep:58,hideAt:3880}],t=4680,n=class{constructor(e,t){this.ctx=t,this.paused=!1,this.time=0,this.last=0,this.running=!1,this.finalShown=!1,this.noteShown=!1,this.sentShown=!1,this.currentDraft=-1,this.lastText=null,this.lastTyping=null,this.frame=this.frame.bind(this),this.onTap=this.onTap.bind(this),this.el=document.createElement(`section`),this.el.className=`scene chat`,this.el.dataset.scene=`chat`,this.el.setAttribute(`aria-label`,`第二幕，打了又删：想想，我喜欢你。`),this.el.innerHTML=`
+      <div class="chat__orb chat__orb--one" aria-hidden="true"></div>
+      <div class="chat__orb chat__orb--two" aria-hidden="true"></div>
+      <span class="chat__bg-mark chat__bg-mark--a" aria-hidden="true">“</span>
+      <span class="chat__bg-mark chat__bg-mark--b" aria-hidden="true">”</span>
+      <div class="chat__wrap">
+        <div class="chat__shell">
+          <header class="chat__head">
+            <div class="chat__avatar" aria-hidden="true">想</div>
+            <div class="chat__who">
+              <strong>想想</strong>
+              <span><i class="chat__online" aria-hidden="true"></i>你的好朋友</span>
+            </div>
+            <div class="chat__head-tools" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M6.2 9.2c2-2.3 4-3.2 5.8-3.2s3.8.9 5.8 3.2M8.3 11.8c1.3-1.4 2.5-2 3.7-2s2.4.6 3.7 2M12 16.2h.01"/></svg>
+              <span></span><span></span><span></span>
+            </div>
+          </header>
+          <div class="chat__messages">
+            <span class="chat__daymark">今天 · 想起来就说了</span>
+            <div class="chat__bubble chat__bubble--ghost" aria-hidden="true"><span class="chat__draft"></span><i class="chat__caret"></i></div>
+            <div class="chat__bubble chat__bubble--final" role="group" aria-label="想想，我喜欢你。"><span>想想，我喜欢你。</span><time>14:07</time></div>
+            <div class="chat__bubble chat__bubble--note" aria-label="这次不撤回了。">……这次不撤回了。<span class="chat__note-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          </div>
+          <div class="chat__composer" aria-hidden="true">
+            <div class="chat__field">
+              <span class="chat__placeholder"></span>
+              <span class="chat__typing"><i></i><i></i><i></i></span>
+            </div>
+            <span class="chat__send">
+              <svg viewBox="0 0 24 24"><path d="M4.5 11.6 19.4 4.8l-4.3 14.3-3.5-5.6-7.1-1.9Zm7.1 1.9 3.9-4.2"/></svg>
+            </span>
+          </div>
+          <span class="chat__sent" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 6.8"/></svg>已送达</span>
+        </div>
+      </div>
+      <p class="sr-only">打了又删，删了又打。最后发出去的是：想想，我喜欢你。这次不撤回了。</p>
+    `,this.shell=this.el.querySelector(`.chat__shell`),this.ghost=this.el.querySelector(`.chat__bubble--ghost`),this.draftEl=this.el.querySelector(`.chat__draft`),this.finalEl=this.el.querySelector(`.chat__bubble--final`),this.noteEl=this.el.querySelector(`.chat__bubble--note`),this.placeholder=this.el.querySelector(`.chat__placeholder`),this.typing=this.el.querySelector(`.chat__typing`),this.daymark=this.el.querySelector(`.chat__daymark`),this.sentEl=this.el.querySelector(`.chat__sent`)}async start(){this.el.addEventListener(`pointerdown`,this.onTap),this.ctx.reduced?(this.el.classList.add(`is-calm`),this.ghost.style.display=`none`,this.finalEl.classList.add(`is-visible`),this.noteEl.classList.add(`is-visible`),this.sentEl.classList.add(`is-visible`),this.placeholder.textContent=`……终于发出去了。`,this.daymark.style.opacity=`1`):(this.shell.animate([{transform:`translateY(32px) scale(.965) rotate(-1.2deg)`,opacity:0},{transform:`translateY(0) scale(1) rotate(0deg)`,opacity:1}],{duration:900,easing:`cubic-bezier(.16,1,.3,1)`,fill:`both`}),this.daymark.animate([{opacity:0,transform:`translateY(6px)`},{opacity:.58,transform:`translateY(0)`}],{duration:500,delay:260,fill:`both`,easing:`ease-out`}),this.running=!0,this.last=performance.now(),this.render(0),this.raf=requestAnimationFrame(this.frame))}showFinal(){this.finalShown||(this.finalShown=!0,this.ghost.classList.add(`is-gone`),this.finalEl.classList.add(`is-visible`),this.finalEl.animate([{transform:`translateY(20px) scale(.62)`,opacity:0,transformOrigin:`100% 100%`},{transform:`translateY(-4px) scale(1.045)`,opacity:1,offset:.62},{transform:`translateY(0) scale(1)`,opacity:1}],{duration:720,easing:`cubic-bezier(.2,.9,.25,1.08)`,fill:`both`}),this.el.classList.add(`is-sent`),this.shell.animate([{transform:`scale(1)`},{transform:`scale(.992)`},{transform:`scale(1)`}],{duration:260,easing:`ease-out`}))}showNote(){this.noteShown||(this.noteShown=!0,this.noteEl.classList.add(`is-visible`),this.noteEl.animate([{transform:`translateY(18px) scale(.7) rotate(-2deg)`,opacity:0},{transform:`translateY(-2px) scale(1.025) rotate(.5deg)`,opacity:1,offset:.65},{transform:`translateY(0) scale(1) rotate(0deg)`,opacity:1}],{duration:620,easing:`cubic-bezier(.2,.85,.25,1.1)`,fill:`both`}))}render(n){let r=-1,i=``,a=!1,o=``;for(let t=0;t<e.length;t++){let o=e[t];if(n>=o.typeStart&&n<o.hideAt){if(r=t,n<o.deleteStart){let e=Math.max(0,Math.min(o.text.length,Math.floor((n-o.typeStart)/o.typeStep)+1));i=o.text.slice(0,e),a=e>=o.text.length&&n>o.typeStart+o.text.length*o.typeStep+120}else{let e=Math.min(o.text.length,Math.floor((n-o.deleteStart)/o.deleteStep)+1);i=o.text.slice(0,Math.max(0,o.text.length-e)),a=!0}}}n>=e[1].hideAt&&n<t?(a=!0,o=`对方正在输入……不对，是我在输入。`):n<t?(o=`打了又删，删了又打……`,n<e[0].typeStart&&(a=n>100)):o=`……终于发出去了。`,r!==this.currentDraft&&(this.currentDraft=r,r>=0&&(this.ghost.style.display=`flex`,this.ghost.classList.remove(`is-gone`))),r>=0?(this.lastText!==i&&(this.lastText=i,this.draftEl.textContent=i),this.ghost.classList.toggle(`is-typing`,a)):(this.ghost.style.display!==`none`&&n<t||n>=t&&this.finalShown&&n>4740)&&(this.ghost.style.display=`none`),o.replace(/…/g,``),o.includes(`……`),this.lastTyping!==a&&(this.lastTyping=a,this.typing.classList.toggle(`is-on`,a),this.placeholder.style.opacity=a?`0.45`:`1`),this.placeholder.textContent!==o&&!a&&(this.placeholder.textContent=o),n>=t&&this.showFinal(),n>=5660&&this.showNote(),n>=6020&&!this.sentShown&&(this.sentShown=!0,this.sentEl.classList.add(`is-visible`),this.sentEl.animate([{opacity:0,transform:`translateY(4px)`},{opacity:1,transform:`translateY(0)`}],{duration:380,fill:`both`,easing:`ease-out`}))}frame(e){if(!this.running)return;let t=Math.min(50,e-this.last);this.last=e,!this.paused&&!this.ctx.reduced&&(this.time+=t,this.render(this.time)),this.raf=requestAnimationFrame(this.frame)}onTap(e){!this.ctx.touch||this.ctx.reduced||this.ctx.paused||(e.target.closest(`.chat__composer`)&&this.time<t?(this.time=t,this.render(this.time)):this.finalShown&&(this.finalEl.animate([{transform:`rotate(0) scale(1)`},{transform:`rotate(-1.6deg) scale(1.035)`},{transform:`rotate(1deg) scale(1.02)`},{transform:`rotate(0) scale(1)`}],{duration:620,easing:`cubic-bezier(.22,1,.36,1)`}),this.noteEl.animate([{transform:`translateY(0) rotate(0)`},{transform:`translateY(-7px) rotate(-1.2deg)`},{transform:`translateY(0) rotate(0)`}],{duration:640,delay:80,easing:`cubic-bezier(.22,1,.36,1)`})))}pause(){this.paused=!0}resume(){this.paused=!1,this.last=performance.now()}stop(){this.running=!1,cancelAnimationFrame(this.raf),this.el.removeEventListener(`pointerdown`,this.onTap)}};export{n as default};

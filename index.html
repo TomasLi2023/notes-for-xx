@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#FFE94A" />
+    <meta name="color-scheme" content="light" />
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+    <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <title>想想，我喜欢你。</title>
+    <meta name="description" content="一封会自动翻页的好朋友来信。给想想，也给刚好点开链接的你。" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:site_name" content="给想想的一封动态来信" />
+    <meta property="og:title" content="想想，我喜欢你。" />
+    <meta property="og:description" content="有些话，换了很多种方式，还是想认真说给你听。点开看看。" />
+    <meta property="og:url" content="https://tomasli2023.github.io/notes-for-xx/" />
+    <meta property="og:image" content="https://tomasli2023.github.io/notes-for-xx/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="暖黄色海报上写着：想想，我喜欢你。" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="想想，我喜欢你。" />
+    <meta name="twitter:description" content="一封会自动翻页的好朋友来信。点开看看。" />
+    <meta name="twitter:image" content="https://tomasli2023.github.io/notes-for-xx/og.png" />
+
+    <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="canonical" href="https://tomasli2023.github.io/notes-for-xx/" />
+    <link rel="preload" href="./assets/smiley-sans-BM1lIxcR.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="module" crossorigin src="./assets/index-CX84CrFC.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BjtKm8oO.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#letter-controls">跳到控制栏</a>
+    <div id="app" class="show" data-scene="opener" data-phase="loading">
+      <main id="stage" class="stage" aria-label="给想想的动态来信"></main>
+
+      <header class="topbar" aria-label="收信人">
+        <div class="brand">
+          <span class="brand__to">TO:</span>
+          <span class="brand__name">想想</span>
+          <span class="brand__dot" aria-hidden="true"></span>
+        </div>
+        <p class="topbar__hint" id="hint" aria-live="off"></p>
+      </header>
+
+      <footer class="deck" id="letter-controls">
+        <div class="deck__meta" aria-live="polite" aria-atomic="true">
+          <span class="deck__count" id="chapter-count">01 / 09</span>
+          <span class="deck__rule" aria-hidden="true"></span>
+          <span class="deck__name" id="chapter-name">先打个直球</span>
+        </div>
+        <nav class="rail" id="rail" aria-label="选择幕次"></nav>
+        <div class="transport" role="group" aria-label="播放控制">
+          <button class="ctl" id="prev" type="button" aria-label="上一幕" title="上一幕（←）">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" /></svg>
+          </button>
+          <button class="ctl ctl--pause" id="pause" type="button" aria-label="暂停自动播放" aria-pressed="false" title="暂停（空格）">
+            <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6v12M15.5 6v12" /></svg>
+            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5.5 10 6.5-10 6.5Z" /></svg>
+          </button>
+          <button class="ctl" id="next" type="button" aria-label="下一幕" title="下一幕（→）">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+          </button>
+        </div>
+      </footer>
+
+      <div class="wipe" id="wipe" aria-hidden="true"></div>
+      <div class="sr-only" id="announcer" aria-live="polite" aria-atomic="true"></div>
+    </div>
+
+    <noscript>
+      <div class="noscript">
+        <p>想想，</p>
+        <p>我喜欢你。</p>
+        <small>这封信需要 JavaScript 才能自动翻页；其实只有这一句，现在也已经送到了。</small>
+      </div>
+    </noscript>
+  </body>
+</html>
