@@ -1,4 +1,4 @@
-var e=class{constructor(e,t){this.ctx=t,this.stampAnim=null,this.onTap=this.onTap.bind(this),this.el=document.createElement(`section`),this.el.className=`scene receipt`,this.el.dataset.scene=`receipt`,this.el.setAttribute(`aria-label`,`第三幕，嘴硬小票：想想，我喜欢你。`);let n=[3,1,2,4,1,1,3,2,1,1,4,2,1,3,1,2,2,4,1,1,3,1,2,1,3,2,1,4,1,2,1,1,3,2,4,1,2,1,3,1,2];this.el.innerHTML=`
+var e=class{constructor(e,t){this.ctx=t,this.stampAnim=null,this.onTap=this.onTap.bind(this),this.el=document.createElement(`section`),this.el.className=`scene receipt`,this.el.dataset.scene=`receipt`,this.el.setAttribute(`aria-label`,`第三幕，嘴硬小票：想想，我喜欢你`);let n=[3,1,2,4,1,1,3,2,1,1,4,2,1,3,1,2,2,4,1,1,3,1,2,1,3,2,1,4,1,2,1,1,3,2,4,1,2,1,3,1,2];this.el.innerHTML=`
       <div class="receipt__spot" aria-hidden="true"></div>
       <div class="receipt__grid" aria-hidden="true"></div>
       <div class="receipt__wrap">
@@ -16,7 +16,7 @@ var e=class{constructor(e,t){this.ctx=t,this.stampAnim=null,this.onTap=this.onTa
               <div class="receipt__rule receipt__rule--dot" aria-hidden="true"></div>
               <div class="receipt__hero">
                 <span class="receipt__kicker">今 日 主 推</span>
-                <strong>想想，我喜欢你。</strong>
+                <strong>想想，我喜欢你</strong>
                 <span class="receipt__tiny">* 本店招牌，概不掺假 *</span>
               </div>
               <div class="receipt__rule receipt__rule--dot" aria-hidden="true"></div>

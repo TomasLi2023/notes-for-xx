@@ -1,4 +1,4 @@
-var e=[{text:`在吗？`,typeStart:300,typeStep:125,deleteStart:1180,deleteStep:72,hideAt:1680},{text:`有件大事想跟你说`,typeStart:1730,typeStep:112,deleteStart:3230,deleteStep:58,hideAt:3880}],t=4680,n=class{constructor(e,t){this.ctx=t,this.paused=!1,this.time=0,this.last=0,this.running=!1,this.finalShown=!1,this.noteShown=!1,this.sentShown=!1,this.currentDraft=-1,this.lastText=null,this.lastTyping=null,this.frame=this.frame.bind(this),this.onTap=this.onTap.bind(this),this.el=document.createElement(`section`),this.el.className=`scene chat`,this.el.dataset.scene=`chat`,this.el.setAttribute(`aria-label`,`第二幕，打了又删：想想，我喜欢你。`),this.el.innerHTML=`
+var e=[{text:`在吗？`,typeStart:300,typeStep:125,deleteStart:1180,deleteStep:72,hideAt:1680},{text:`有件大事想跟你说`,typeStart:1730,typeStep:112,deleteStart:3230,deleteStep:58,hideAt:3880}],t=4680,n=class{constructor(e,t){this.ctx=t,this.paused=!1,this.time=0,this.last=0,this.running=!1,this.finalShown=!1,this.noteShown=!1,this.sentShown=!1,this.currentDraft=-1,this.lastText=null,this.lastTyping=null,this.frame=this.frame.bind(this),this.onTap=this.onTap.bind(this),this.el=document.createElement(`section`),this.el.className=`scene chat`,this.el.dataset.scene=`chat`,this.el.setAttribute(`aria-label`,`第二幕，打了又删：想想，我喜欢你`),this.el.innerHTML=`
       <div class="chat__orb chat__orb--one" aria-hidden="true"></div>
       <div class="chat__orb chat__orb--two" aria-hidden="true"></div>
       <span class="chat__bg-mark chat__bg-mark--a" aria-hidden="true">“</span>
@@ -19,7 +19,7 @@ var e=[{text:`在吗？`,typeStart:300,typeStep:125,deleteStart:1180,deleteStep:
           <div class="chat__messages">
             <span class="chat__daymark">今天 · 想起来就说了</span>
             <div class="chat__bubble chat__bubble--ghost" aria-hidden="true"><span class="chat__draft"></span><i class="chat__caret"></i></div>
-            <div class="chat__bubble chat__bubble--final" role="group" aria-label="想想，我喜欢你。"><span>想想，我喜欢你。</span><time>14:07</time></div>
+            <div class="chat__bubble chat__bubble--final" role="group" aria-label="想想，我喜欢你"><span>想想，我喜欢你</span><time>14:07</time></div>
             <div class="chat__bubble chat__bubble--note" aria-label="这次不撤回了。">……这次不撤回了。<span class="chat__note-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
           </div>
           <div class="chat__composer" aria-hidden="true">
