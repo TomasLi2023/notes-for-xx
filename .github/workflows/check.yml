@@ -1,0 +1,37 @@
+name: guardrails
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: runtime smoke + layout geometry
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Runtime smoke across every chapter boundary
+        run: node tools/smoke.mjs
+      - name: Desktop and mobile optical layout invariants
+        run: node tools/check-layout.mjs
+      - name: Keep review screenshots and metrics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: layout-review-${{ github.sha }}
+          path: docs/review
+          if-no-files-found: warn
+          retention-days: 7

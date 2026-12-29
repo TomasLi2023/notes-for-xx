@@ -3,5 +3,6 @@ dist/
 tools/font-src/
 tools/deploy-tmp/
 docs/screenshots/_*.png
+docs/review/
 *.log
 .DS_Store

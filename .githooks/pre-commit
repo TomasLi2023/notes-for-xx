@@ -1,0 +1,10 @@
+#!/bin/sh
+# Mechanical guardrail: a commit must survive cross-chapter autoplay boundaries
+# and the desktop/mobile optical centering regression checks.
+set -eu
+root_dir="$(git rev-parse --show-toplevel)"
+cd "$root_dir"
+echo "[pre-commit] runtime smoke: all chapter boundaries"
+node tools/smoke.mjs
+echo "[pre-commit] layout geometry: optical centering, clipping, touch targets"
+node tools/check-layout.mjs

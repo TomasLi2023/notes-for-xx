@@ -49,25 +49,37 @@ npm run build
 
 要求 Node.js ≥ 20.19。开发用 Vite 8；运行时不依赖框架。生产产物共 **29 个文件、约 619 KB**（含全部字体、分享图和图标）。
 
+## 工程护栏
+
+```powershell
+npm run preflight      # 开工前：托管授权、浏览器、本机/公网可达性、人工验收边界
+npm run check:smoke    # 真生产包：九幕边界、lifecycle、暂停/继续、按钮、同源请求、降级模式
+npm run check:layout   # 桌面+手机：墨迹光学居中、裁切/溢出、面板居中和触控尺寸
+npm run check          # 以上两套回归检查
+npm run deliver        # 预检 → 检查 → 构建 → Cloudflare → GitHub Pages → 公网字节复核
+```
+
+`npm install` 会通过 `prepare` 把 Git hooks 指向仓库内的 `.githooks`；以后每次 `git commit` 都会先跑冒烟和版式回归。GitHub Actions 的 `guardrails` 工作流在 push/PR 时运行同样两套检查并上传版式报告与手机/桌面总览图。第一次可运行的切片就可以先 `npm run publish:cloudflare`，不要等精修完才拿到公网链接。详见 [`docs/DELIVERY.md`](docs/DELIVERY.md)。
+
 ## 部署
 
 ```powershell
-# Cloudflare Pages（已授权；先构建）
-npm run build
-npm run deploy:cloudflare
+# 一条命令完成检查、两端发布和公网复核（网络类步骤失败自动重试）
+npm run deliver
 
-# GitHub Pages（使用本机 gh 登录态 + Git Database API 上传 dist）
-npm run deploy:github
+# 或单独使用
+npm run publish:cloudflare   # 构建 + 主站发布 + 公网检查
+npm run deploy:github        # GitHub Pages 镜像（gh 登录态 + Git Database API）
 ```
 
-- Cloudflare 项目名 `notes-for-xx`，生产分支 `main`，最新部署：<https://b8ae96c2.notes-for-xx.pages.dev>（别名 <https://notes-for-xx.pages.dev/>）。
-- GitHub 仓库：<https://github.com/TomasLi2023/notes-for-xx>。`main` 是源码，`gh-pages` 是构建产物。最新 Pages 构建提交 `fe91c3da9aa35ee0e62c77272f6548433f833694`，API 状态 `built`。
+- Cloudflare 项目名 `notes-for-xx`，生产分支 `main`，生产别名 <https://notes-for-xx.pages.dev/>；该次发布的直连部署：<https://b71cb373.notes-for-xx.pages.dev>。
+- GitHub 仓库：<https://github.com/TomasLi2023/notes-for-xx>。`main` 是源码，`gh-pages` 是构建产物。最新 Pages 构建提交 `82bd7b87e741917b26c822cf7f70a8ab04775388`，API 状态 `built`。
 - 部署记录见 [`docs/deployment.json`](docs/deployment.json)。
 - 字体构建脚本在 [`tools/build-fonts.py`](tools/build-fonts.py)。为控制首屏体积，成品字体是从本机可变字体/OFL 字体裁出的子集，只包含站内用到的字。
 
 ## 验收状态
 
-见 [`docs/ACCEPTANCE.md`](docs/ACCEPTANCE.md)。简短版：Cloudflare 公网版本已用真实浏览器无头模式从第 1 幕自动播到第 9 幕并回到第 1 幕，控制台零报错；**真机 iOS/Android、微信内置浏览器、真人冷读与最终审美验收仍由你人工确认**。
+见 [`docs/ACCEPTANCE.md`](docs/ACCEPTANCE.md)。简短版：真实自动轮播已覆盖九幕并回到第一幕，控制台零报错；新回归门禁覆盖每次切幕、版心墨迹中心、裁切与触控尺寸，并真实验证两个公网地址的哈希资源与本地构建一致。**真机 iOS/Android、微信内置浏览器、真实网络帧率、真人冷读与最终审美验收仍由你人工确认**。
 
 ## 第三方
 

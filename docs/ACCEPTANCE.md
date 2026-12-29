@@ -2,6 +2,15 @@
 
 日期：2026-12-29（Asia/Shanghai）。最终审美与体验以你人工验收为准。
 
+## 2026-12-29 下午补充：工程护栏实测
+
+- `npm run preflight`：本机可写、Edge 可用、Cloudflare CLI 已授权、GitHub CLI 已授权；Cloudflare 和 GitHub Pages 均通过本机直连 HTTPS 200；自动列出只能人工完成的三项验收。
+- `npm run check:smoke`：**23/23 通过**。覆盖生产包启动、标题、九幕顺序、每一道切换边界、`start/pause/resume/stop` 生命周期、首尾循环、暂停后时钟冻结、继续后恢复、前后按钮、零报错/零失败请求/同源请求、calm+low-power 降级。
+- `npm run check:layout`：首次运行抓到手机端上一幕/下一幕两个按钮只有 42×42px，改为 44×44px 后 **0 失败**。最终桌面/手机九幕全部通过，实测中心偏移表见 [`DELIVERY.md`](DELIVERY.md)；桌面总览图和手机总览图已实际生成并查看。
+- `npm run deliver`：已完整跑通一次，包括预检、两套检查、构建、Cloudflare 发布、GitHub Pages API 发布、两端公网复核。Cloudflare 该次部署 `https://b71cb373.notes-for-xx.pages.dev`；GitHub `gh-pages` 提交 `82bd7b87e741917b26c822cf7f70a8ab04775388`，树与本地构建一致。公网检查现在会比较远端带哈希资源与本地 `dist/index.html`，因此旧缓存/尚在构建的镜像不会被误报为新版。
+- `.githooks/pre-commit` 已通过 `core.hooksPath=.githooks` 启用；`npm install` 的 `prepare` 会自动设置。GitHub Actions `guardrails` 工作流已加入仓库，push/PR 时运行同样两套检查。首次实际工作流结果以 GitHub Actions 页面为准。
+- 环境中已设置本仓库 `git config http.version HTTP/1.1`；Windows 工作区 ACL 已在早前修复并持续可写。所有本地/CI 检查共用一个浏览器发现器，优先系统 Edge/Chrome/Chromium，再找 Playwright 缓存，不再因额外引擎安装清掉缓存而失效。
+
 ## 已实际验证
 
 ### 1. 公网可访问

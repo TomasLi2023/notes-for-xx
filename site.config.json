@@ -1,0 +1,20 @@
+{
+  "name": "给想想的一封动态来信",
+  "primary": {
+    "provider": "Cloudflare Pages",
+    "url": "https://notes-for-xx.pages.dev/",
+    "project": "notes-for-xx",
+    "branch": "main"
+  },
+  "backup": {
+    "provider": "GitHub Pages",
+    "url": "https://tomasli2023.github.io/notes-for-xx/",
+    "repo": "TomasLi2023/notes-for-xx",
+    "branch": "gh-pages"
+  },
+  "humanAcceptance": [
+    "实体 iPhone / Android 与微信内置浏览器",
+    "真实 4G 或普通 Wi-Fi 下中端手机的动画帧率",
+    "真人冷读、语气尺度与最终审美"
+  ]
+}
